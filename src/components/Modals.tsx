@@ -75,6 +75,8 @@ interface SettingsModalProps {
   fontMode: FontMode;
   onChangeSettings: (patch: Partial<PlannerSettings>) => void;
   onChangeFontMode: (mode: FontMode) => void;
+  onOpenRecurring: () => void;
+  onOpenData: () => void;
   onClose: () => void;
 }
 
@@ -83,6 +85,8 @@ export function SettingsModal({
   fontMode,
   onChangeSettings,
   onChangeFontMode,
+  onOpenRecurring,
+  onOpenData,
   onClose,
 }: SettingsModalProps) {
   return (
@@ -170,6 +174,18 @@ export function SettingsModal({
             onClick={() => onChangeSettings({ theme: 'dark' })}
           >
             Dark Ink
+          </button>
+        </div>
+      </div>
+
+      <div className="field-group" style={{ borderTop: '1px solid var(--border-light)', paddingTop: 10 }}>
+        <span className="field-label">Planner tools</span>
+        <div className="segmented">
+          <button type="button" onClick={onOpenRecurring}>
+            Recurring tasks
+          </button>
+          <button type="button" onClick={onOpenData}>
+            Backup &amp; import
           </button>
         </div>
       </div>

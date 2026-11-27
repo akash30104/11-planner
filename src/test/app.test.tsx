@@ -69,6 +69,10 @@ describe('11 Planner App UI', () => {
   it('supports recurring templates, theme switching, and settings font toggle', () => {
     render(<App />);
 
+    expect(screen.queryByText('Local mode')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Recurring' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Backup' })).not.toBeInTheDocument();
+
     // Switch theme to Dark
     fireEvent.click(screen.getByRole('button', { name: 'Toggle color theme' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
@@ -78,7 +82,7 @@ describe('11 Planner App UI', () => {
     fireEvent.change(fontSelect, { target: { value: 'inter' } });
     expect(document.documentElement.dataset.font).toBe('inter');
 
-    // Open Settings and toggle fonts
+    // Open Settings and toggle fonts, then open Recurring tasks from Settings
     fireEvent.click(screen.getByRole('button', { name: /Settings/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Outfit (Clean)' }));
     expect(document.documentElement.dataset.font).toBe('sans');
@@ -86,10 +90,9 @@ describe('11 Planner App UI', () => {
     expect(document.documentElement.dataset.font).toBe('serif');
     fireEvent.click(screen.getByRole('button', { name: 'MyHandwriting' }));
     expect(document.documentElement.dataset.font).toBe('handwriting');
-    fireEvent.click(screen.getByRole('button', { name: 'Close Planner Settings' }));
 
-    // Open Recurring Tasks and create an all-week routine
-    fireEvent.click(screen.getByRole('button', { name: /Recurring/i }));
+    // Open Recurring Tasks from Settings and create an all-week routine
+    fireEvent.click(screen.getByRole('button', { name: 'Recurring tasks' }));
     fireEvent.change(screen.getByLabelText('New routine task'), {
       target: { value: 'Daily standup notes' },
     });

@@ -89,7 +89,6 @@ export default function App() {
         fontMode={planner.fontMode}
         displayName={state.settings.displayName}
         userEmail={planner.user?.email ?? null}
-        syncStatus={planner.syncStatus}
         onJumpToday={() =>
           planner.setCurrentWeekStart(getWeekStart(today, state.settings.weekStartsOn))
         }
@@ -99,8 +98,6 @@ export default function App() {
           })
         }
         onChangeFontMode={planner.setFontMode}
-        onOpenRecurring={() => setModal('recurring')}
-        onOpenData={() => setModal('data')}
         onOpenSettings={() => setModal('settings')}
         onOpenAuth={() => setModal('auth')}
       />
@@ -385,6 +382,8 @@ export default function App() {
           fontMode={planner.fontMode}
           onChangeSettings={planner.updateSettings}
           onChangeFontMode={planner.setFontMode}
+          onOpenRecurring={() => setModal('recurring')}
+          onOpenData={() => setModal('data')}
           onClose={() => setModal(null)}
         />
       )}
