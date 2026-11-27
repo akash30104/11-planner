@@ -86,6 +86,7 @@ export default function App() {
     <div className="app-shell">
       <HeaderBar
         theme={state.settings.theme}
+        fontMode={planner.fontMode}
         displayName={state.settings.displayName}
         userEmail={planner.user?.email ?? null}
         syncStatus={planner.syncStatus}
@@ -97,6 +98,7 @@ export default function App() {
             theme: state.settings.theme === 'dark' ? 'light' : 'dark',
           })
         }
+        onChangeFontMode={planner.setFontMode}
         onOpenRecurring={() => setModal('recurring')}
         onOpenData={() => setModal('data')}
         onOpenSettings={() => setModal('settings')}

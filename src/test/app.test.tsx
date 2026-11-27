@@ -73,10 +73,17 @@ describe('11 Planner App UI', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Toggle color theme' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
 
-    // Open Settings and toggle font
+    // Quick topbar font selector switches to normal Inter and back
+    const fontSelect = screen.getByLabelText('Font style');
+    fireEvent.change(fontSelect, { target: { value: 'inter' } });
+    expect(document.documentElement.dataset.font).toBe('inter');
+
+    // Open Settings and toggle fonts
     fireEvent.click(screen.getByRole('button', { name: /Settings/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Outfit (Clean)' }));
     expect(document.documentElement.dataset.font).toBe('sans');
+    fireEvent.click(screen.getByRole('button', { name: 'Lora (Editorial)' }));
+    expect(document.documentElement.dataset.font).toBe('serif');
     fireEvent.click(screen.getByRole('button', { name: 'MyHandwriting' }));
     expect(document.documentElement.dataset.font).toBe('handwriting');
     fireEvent.click(screen.getByRole('button', { name: 'Close Planner Settings' }));

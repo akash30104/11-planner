@@ -1,6 +1,38 @@
 export type Priority = 'low' | 'normal' | 'high';
 export type ThemeMode = 'light' | 'dark';
-export type FontMode = 'handwriting' | 'sans';
+export type FontMode = 'handwriting' | 'inter' | 'sans' | 'serif';
+
+export const FONT_OPTIONS: {
+  id: FontMode;
+  label: string;
+  shortLabel: string;
+  previewFamily: string;
+}[] = [
+  {
+    id: 'handwriting',
+    label: 'MyHandwriting',
+    shortLabel: 'Handwriting',
+    previewFamily: "'MyHandwriting', sans-serif",
+  },
+  {
+    id: 'inter',
+    label: 'Inter (Normal)',
+    shortLabel: 'Inter (Normal)',
+    previewFamily: "'Inter', system-ui, sans-serif",
+  },
+  {
+    id: 'sans',
+    label: 'Outfit (Clean)',
+    shortLabel: 'Outfit',
+    previewFamily: "'Outfit', sans-serif",
+  },
+  {
+    id: 'serif',
+    label: 'Lora (Editorial)',
+    shortLabel: 'Lora (Serif)',
+    previewFamily: "'Lora', Georgia, serif",
+  },
+];
 
 export interface PlannerSettings {
   displayName: string;

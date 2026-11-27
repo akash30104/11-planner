@@ -15,12 +15,13 @@ import {
   importAnyJson,
 } from '../lib/storage';
 import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
-import type {
-  FontMode,
-  PlannerSettings,
-  PlannerState,
-  Priority,
-  RecurringTemplate,
+import {
+  FONT_OPTIONS,
+  type FontMode,
+  type PlannerSettings,
+  type PlannerState,
+  type Priority,
+  type RecurringTemplate,
 } from '../types/planner';
 
 function ModalFrame({
@@ -139,20 +140,17 @@ export function SettingsModal({
       <div className="field-group">
         <span className="field-label">App font</span>
         <div className="segmented">
-          <button
-            type="button"
-            className={fontMode === 'handwriting' ? 'active' : undefined}
-            onClick={() => onChangeFontMode('handwriting')}
-          >
-            MyHandwriting
-          </button>
-          <button
-            type="button"
-            className={fontMode === 'sans' ? 'active' : undefined}
-            onClick={() => onChangeFontMode('sans')}
-          >
-            Outfit (Clean)
-          </button>
+          {FONT_OPTIONS.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              className={fontMode === opt.id ? 'active' : undefined}
+              style={{ fontFamily: opt.previewFamily }}
+              onClick={() => onChangeFontMode(opt.id)}
+            >
+              {opt.label}
+            </button>
+          ))}
         </div>
       </div>
 

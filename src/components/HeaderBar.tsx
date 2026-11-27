@@ -6,17 +6,20 @@ import {
   Repeat,
   Settings,
   Sun,
+  Type,
   User,
 } from 'lucide-react';
-import type { SyncStatus, ThemeMode } from '../types/planner';
+import { FONT_OPTIONS, type FontMode, type SyncStatus, type ThemeMode } from '../types/planner';
 
 interface HeaderBarProps {
   theme: ThemeMode;
+  fontMode: FontMode;
   displayName: string;
   userEmail: string | null;
   syncStatus: SyncStatus;
   onJumpToday: () => void;
   onToggleTheme: () => void;
+  onChangeFontMode: (mode: FontMode) => void;
   onOpenRecurring: () => void;
   onOpenData: () => void;
   onOpenSettings: () => void;
@@ -25,11 +28,13 @@ interface HeaderBarProps {
 
 export function HeaderBar({
   theme,
+  fontMode,
   displayName,
   userEmail,
   syncStatus,
   onJumpToday,
   onToggleTheme,
+  onChangeFontMode,
   onOpenRecurring,
   onOpenData,
   onOpenSettings,
@@ -79,6 +84,22 @@ export function HeaderBar({
           <Download size={14} />
           <span>Backup</span>
         </button>
+
+        <label className="font-pill" title="Switch planner font">
+          <Type size={14} />
+          <select
+            className="font-select"
+            aria-label="Font style"
+            value={fontMode}
+            onChange={(e) => onChangeFontMode(e.target.value as FontMode)}
+          >
+            {FONT_OPTIONS.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.shortLabel}
+              </option>
+            ))}
+          </select>
+        </label>
 
         <button
           type="button"

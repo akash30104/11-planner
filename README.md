@@ -4,7 +4,7 @@ A monochrome weekly planner, habit tracker, and analytics web app built with Rea
 
 ## Features
 
-- **Custom Branding & Typography:** Built around the **11 Planner** brand mark (`public/brand/`) and **MyHandwriting** font (`public/fonts/MyHandwriting.ttf`), with Light Paper and Dark Ink themes plus an optional clean sans font mode.
+- **Brand & Typography:** Built around the **11 Planner** brand mark (`public/brand/`) and **MyHandwriting** font (`public/fonts/MyHandwriting.ttf`), with Light Paper and Dark Ink themes plus quick switching to normal fonts (**Inter**, **Outfit**, and **Lora**).
 - **Weekly Overview & Metadata:** Custom start-of-week selector, Weekly Focus, Reward, Affirmation, and Weekly Reflection with SVG daily stacked progress bars and completion donuts.
 - **Habit Tracker:** Weekly matrix with configurable targets (`1–7/wk`), tags, reordering, non-destructive archiving (preserving historical streaks and analytics), and optional **Strict Mode** (permanent ticks & today/past-only lock).
 - **Daily Task Cards:** Add/edit/prioritize tasks, carry over unfinished tasks to the next day or next week, and populate recurring weekday routines.

@@ -39,7 +39,8 @@ export function createEmptyState(): PlannerState {
 export function loadFontMode(): FontMode {
   try {
     const raw = localStorage.getItem(FONT_MODE_KEY);
-    return raw === 'sans' ? 'sans' : 'handwriting';
+    if (raw === 'inter' || raw === 'sans' || raw === 'serif') return raw;
+    return 'handwriting';
   } catch {
     return 'handwriting';
   }

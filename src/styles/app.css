@@ -41,9 +41,19 @@
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
+[data-font='inter'] {
+  --font-active: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --base-size: 14px;
+}
+
 [data-font='sans'] {
   --font-active: 'Outfit', system-ui, -apple-system, sans-serif;
   --base-size: 14px;
+}
+
+[data-font='serif'] {
+  --font-active: 'Lora', Georgia, 'Times New Roman', serif;
+  --base-size: 14.5px;
 }
 
 *,
@@ -66,9 +76,44 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-[data-font='sans'] body {
+[data-font='inter'] body,
+[data-font='sans'] body,
+[data-font='serif'] body {
   letter-spacing: 0;
   line-height: 1.4;
+  font-synthesis-weight: auto;
+}
+
+.font-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-weight: 600;
+  font-size: 0.88em;
+}
+
+.font-pill:hover {
+  background: var(--surface-muted);
+  border-color: var(--ink);
+}
+
+.font-select {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding-right: 2px;
+}
+
+.font-select:focus-visible {
+  outline: none;
+}
+
+.font-select option {
+  background: var(--surface);
+  color: var(--ink);
 }
 
 button,
